@@ -4,6 +4,7 @@
 package ffssm;
 
 import java.util.Set;
+import java.util.HashSet;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -22,6 +23,9 @@ public class Club {
     @Getter @Setter
     public String telephone;
 
+    // Ensemble des plongées organisées par ce club
+    private Set<Plongee> plongees = new HashSet<>();
+
     public Club(DiplomeDeMoniteur president, String nom) {
         this.president = president;
         this.nom = nom;
@@ -34,18 +38,26 @@ public class Club {
      * @return l'ensemble des plongées non conformes
      */
     public Set<Plongee> plongeesNonConformes() {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        Set<Plongee> res = new HashSet<>();
+        for (Plongee p : plongees) {
+            if (!p.estConforme()) {
+                res.add(p);
+            }
+        }
+        return res;
     }
 
     /**
      * Enregistre une nouvelle plongée organisée par ce club
      * @param p la nouvelle plongée
      */
-    public void organisePlongee(Plongee p) {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+public void organisePlongee(Plongee p) {
+    if (p != null) {
+        plongees.add(p);
+    } else {
+        throw new IllegalArgumentException("La plongée ne peut pas etre nulle");
     }
+}
 
 
     @Override

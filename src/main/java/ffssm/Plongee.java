@@ -4,41 +4,59 @@
 package ffssm;
 
 import java.time.LocalDate;
+import java.util.Set;
+import java.util.HashSet;
 
 public class Plongee {
 
-	public Site lieu;
+    public Site lieu;
 
-	public DiplomeDeMoniteur chefDePalanquee;
+    public DiplomeDeMoniteur chefDePalanquee;
 
-	public LocalDate date;
+    public LocalDate date;
 
-	public int profondeur;
+    public int profondeur;
 
-	public int duree;
+    public int duree;
 
-	public Plongee(Site lieu, DiplomeDeMoniteur chefDePalanquee, LocalDate date, int profondeur, int duree) {
-		this.lieu = lieu;
-		this.chefDePalanquee = chefDePalanquee;
-		this.date = date;
-		this.profondeur = profondeur;
-		this.duree = duree;
-	}
+    // Ensemble des licences des participants à cette plongée
+    private Set<Plongeur> participants = new HashSet<>();
 
-	public void ajouteParticipant(Licence participant) {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
-	}
+    public Plongee(Site lieu, DiplomeDeMoniteur chefDePalanquee, LocalDate date, int profondeur, int duree) {
+        this.lieu = lieu;
+        this.chefDePalanquee = chefDePalanquee;
+        this.date = date;
+        this.profondeur = profondeur;
+        this.duree = duree;
+    }
 
-	/**
-	 * Détermine si la plongée est conforme. 
-	 * Une plongée est conforme si tous les plongeurs de la palanquée ont une
-	 * licence valide à la date de la plongée
-	 * @return vrai si la plongée est conforme
-	 */
+    public void ajouteParticipant(Plongeur participant) {
+        if (participant != null) {
+            participants.add(participant);
+        }
+    }
+
+    /**
+     * Détermine si la plongée est conforme. 
+     * Une plongée est conforme si tous les plongeurs de la palanquée ont une
+     * licence valide à la date de la plongée
+     * @return vrai si la plongée est conforme
+     */
 	public boolean estConforme() {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+    	for (Plongeur p : participants) {
+        	boolean hasValid = false;
+        	for (Licence l : p.getLicences()) {
+            	if (l != null && l.estValide(this.date)) {
+                	hasValid = true;
+                	break;
+            	}
+        	}
+        	if (!hasValid) {
+            	return false;
+        	}
+    	}
+    	return true;
 	}
+
 
 }

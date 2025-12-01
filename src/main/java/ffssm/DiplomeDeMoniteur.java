@@ -5,11 +5,15 @@ package ffssm;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class DiplomeDeMoniteur {
 
     private final int numeroDiplome;
     private final Plongeur possesseur;
+
+    private List<Embauche> embauches = new ArrayList<>();
 
     public DiplomeDeMoniteur(Plongeur possesseur, int numeroDiplome) {
         this.numeroDiplome = numeroDiplome;
@@ -22,8 +26,15 @@ public class DiplomeDeMoniteur {
      * @return l'employeur actuel de ce moniteur ou null s'il n'en a pas
      */
     public Club employeurActuel() {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        if (embauches.isEmpty()) {
+            return null;
+        }
+        Embauche derniere = embauches.get(embauches.size() - 1);
+        // employeur actuel = dernière embauche sans date de fin
+        if (derniere.getFin() == null) {
+            return derniere.getEmployeur();
+        }
+        return null;
     }
     
     /**
@@ -32,13 +43,19 @@ public class DiplomeDeMoniteur {
      * @param debutNouvelle la date de début de l'embauche
      */
     public void nouvelleEmbauche(Club employeur, LocalDate debutNouvelle) {   
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");	    
+        // Si une embauche est en cours, on la termine à la date de début de la nouvelle
+        if (!embauches.isEmpty()) {
+            Embauche derniere = embauches.get(embauches.size() - 1);
+            if (derniere.getFin() == null) {
+                derniere.setFin(debutNouvelle);
+            }
+        }
+        Embauche e = new Embauche(debutNouvelle, this, employeur);
+        embauches.add(e);
     }
 
     public List<Embauche> emplois() {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        return Collections.unmodifiableList(embauches);
     }
 
 }
